@@ -1,11 +1,8 @@
 <div align="center">
-  <!-- Optional: Drop a custom banner from your artist friend into assets/banner.png and uncomment below -->
-  <!-- <img src="./assets/banner.png" alt="William Banner" width="100%" /> -->
-
   <h1>Hi, I'm William 👋</h1>
 
   <!-- Self-hosted Times New Roman + Peach-Pink Typing Animation -->
-  <img src="./assets/typing.svg" alt="Systems, Graphics & Game Programmer" />
+  <img src="assets/typing.svg" alt="Systems, Graphics & Game Programmer" />
 </div>
 
 ---

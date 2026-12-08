@@ -2,7 +2,7 @@
   <h1>Hi, I'm William 👋</h1>
 
   <!-- Self-hosted Times New Roman + Peach-Pink Typing Animation -->
-  <img src="assets/typing.svg" alt="Systems, Graphics & Game Programmer" />
+  <img src="assets/typing.gif" alt="Systems, Graphics & Game Programmer" />
 </div>
 
 ---

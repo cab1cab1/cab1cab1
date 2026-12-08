@@ -10,8 +10,9 @@
   </a>
 
   <p>
-    <a href="https://codeberg.org"><img src="https://shields.io" alt="Codeberg" /></a>
-    <a href="https://github.com/WilliamWaldrop"><img src="https://shields.io" alt="Old GitHub" /></a>
+    <a href="[https://codeberg.org](https://codeberg.org/WillTehGuy111)"></a>
+    <br>
+    <a href="https://github.com/WilliamWaldrop"></a>
     But I'd really love to leave the old Profile in the past.
   </p>
 </div>

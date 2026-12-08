@@ -1,0 +1,91 @@
+name: Generate Typing GIF
+
+on:
+  push:
+    paths:
+      - ".github/workflows/typing.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-gif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Fonts and Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-liberation
+          pip install pillow
+
+      - name: Generate Typewriter GIF
+        run: |
+          python3 - << 'EOF'
+          import os
+          from PIL import Image, ImageDraw, ImageFont
+
+          os.makedirs("assets", exist_ok=True)
+
+          lines = [
+              "Systems, Graphics & Game Programmer",
+              "C++ | CUDA-C | Rust | Python | Assembly",
+              "Contributor to ChrisTitusTech/winutil",
+              "Building toward NVIDIA & FromSoftware"
+          ]
+
+          width, height = 650, 50
+          bg_color = (13, 17, 23, 255)      # GitHub Dark Mode background (#0d1117)
+          text_color = (244, 166, 152, 255) # Peach-Pink (#F4A698)
+
+          # Liberation Serif is metric-compatible with Times New Roman
+          font_path = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
+          font = ImageFont.truetype(font_path, 24)
+
+          frames = []
+          durations = []
+
+          def make_frame(text_str):
+              img = Image.new("RGBA", (width, height), bg_color)
+              draw = ImageDraw.Draw(img)
+              bbox = draw.textbbox((0, 0), text_str, font=font)
+              text_w = bbox[2] - bbox[0]
+              text_h = bbox[3] - bbox[1]
+              x = (width - text_w) // 2
+              y = (height - text_h) // 2 - 2
+              draw.text((x, y), text_str, font=font, fill=text_color)
+              return img.convert("P", palette=Image.ADAPTIVE)
+
+          for line in lines:
+              # Type forward
+              for i in range(1, len(line) + 1):
+                  frames.append(make_frame(line[:i] + "|"))
+                  durations.append(45)
+              # Pause with blinking cursor
+              for _ in range(3):
+                  frames.append(make_frame(line + "|"))
+                  durations.append(400)
+                  frames.append(make_frame(line + " "))
+                  durations.append(400)
+              # Delete backward
+              for i in range(len(line), -1, -1):
+                  frames.append(make_frame(line[:i] + "|"))
+                  durations.append(25)
+
+          frames[0].save(
+              "assets/typing.gif",
+              save_all=True,
+              append_images=frames[1:],
+              duration=durations,
+              loop=0
+          )
+          EOF
+
+      - name: Commit Typing GIF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add assets/typing.gif
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Generate typing.gif" && git push)

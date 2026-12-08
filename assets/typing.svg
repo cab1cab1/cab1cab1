@@ -1,43 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://w3.org" viewBox="0 0 650 50" width="650" height="50">
-  <style>
-    .text {
+  <style type="text/css">
+    .line {
       font-family: "Times New Roman", Times, Georgia, serif;
       font-size: 22px;
       fill: #F4A698;
       text-anchor: middle;
+      opacity: 0;
+      animation: cycle 16s infinite;
+    }
+    .l1 { animation-delay: 0s; }
+    .l2 { animation-delay: 4s; }
+    .l3 { animation-delay: 8s; }
+    .l4 { animation-delay: 12s; }
+
+    @keyframes cycle {
+      0%   { opacity: 0; }
+      5%   { opacity: 1; }
+      20%  { opacity: 1; }
+      25%  { opacity: 0; }
+      100% { opacity: 0; }
     }
   </style>
 
-  <!-- Line 1 -->
-  <g>
-    <clipPath id="clip1">
-      <rect x="325" y="0" width="0" height="50">
-        <animate attributeName="width" values="0;650;650;0;0" keyTimes="0;0.1;0.2;0.25;1" dur="16s" repeatCount="indefinite" />
-        <animate attributeName="x" values="325;0;0;325;325" keyTimes="0;0.1;0.2;0.25;1" dur="16s" repeatCount="indefinite" />
-      </rect>
-    </clipPath>
-    <text x="325" y="33" class="text" clip-path="url(#clip1)">Systems, Graphics &amp; Game Programmer</text>
-  </g>
-
-  <!-- Line 2 -->
-  <g>
-    <clipPath id="clip2">
-      <rect x="325" y="0" width="0" height="50">
-        <animate attributeName="width" values="0;0;650;650;0;0" keyTimes="0;0.25;0.35;0.45;0.5;1" dur="16s" repeatCount="indefinite" />
-        <animate attributeName="x" values="325;325;0;0;325;325" keyTimes="0;0.25;0.35;0.45;0.5;1" dur="16s" repeatCount="indefinite" />
-      </rect>
-    </clipPath>
-    <text x="325" y="33" class="text" clip-path="url(#clip2)">C++ • CUDA-C • Rust • Python • Assembly</text>
-  </g>
-
-  <!-- Line 3 -->
-  <g>
-    <clipPath id="clip4">
-      <rect x="325" y="0" width="0" height="50">
-        <animate attributeName="width" values="0;0;650;650;0" keyTimes="0;0.75;0.85;0.95;1" dur="16s" repeatCount="indefinite" />
-        <animate attributeName="x" values="325;325;0;0;325" keyTimes="0;0.75;0.85;0.95;1" dur="16s" repeatCount="indefinite" />
-      </rect>
-    </clipPath>
-    <text x="325" y="33" class="text" clip-path="url(#clip4)">Building toward NVIDIA &amp; FromSoftware</text>
-  </g>
+  <text x="325" y="33" class="line l1">Systems, Graphics &amp; Game Programmer</text>
+  <text x="325" y="33" class="line l2">C++ | CUDA-C | Rust | Python | Assembly</text>
+  <text x="325" y="33" class="line l4">Building toward NVIDIA &amp; FromSoftware</text>
 </svg>
